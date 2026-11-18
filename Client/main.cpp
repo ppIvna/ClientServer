@@ -77,6 +77,12 @@ int main(){
             }
             channel.setIP(input.c_str());
             channel.connect();
+            continue;
+        }
+        if (input=="reconnect") {
+            if (!channel.connect()) {
+                std::cerr << "Connection failed" << std::endl;
+            }
         }
         if (input == "exit") {
             break;

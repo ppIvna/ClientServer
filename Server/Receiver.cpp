@@ -44,6 +44,7 @@ Receiver::~Receiver() {
     for (unsigned int i=0;i<counter;i++) {
         delete[] message[i];
     }
+    delete[] message;
     if (socketPath != INVALID_SOCKET) {
         closesocket(socketPath);
     }
